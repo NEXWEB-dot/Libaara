@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LIBARAA — The Drape Edit | New Season 2026</title>
+<meta name="description" content="Libaraa presents The Drape Edit — bold, editorial women's clothing. Discover the new season 2026 collection of embroidered suits, lawn prints, and signature drapes. Order via WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<style>
+/* ═══════════════════════════════════════════
+   LIBARAA — THE DRAPE EDIT
+   Design System & Global Styles
+   ═══════════════════════════════════════════ */
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --ink: #1A1512;
+  --terracotta: #C1502E;
+  --emerald: #1F4D3E;
+  --mustard: #D6A11C;
+  --blush: #EFD9CE;
+  --cream: #FAF6F0;
+  --white: #FFFFFF;
+
+  --font-display: 'Bodoni Moda', 'Georgia', serif;
+  --font-body: 'Plus Jakarta Sans', 'Helvetica Neue', sans-serif;
+
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--cream);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+/* ═══════════════════════════════════════════
+   TYPOGRAPHY UTILITIES
+   ═══════════════════════════════════════════ */
+
+.label {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.display-serif {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+/* ═══════════════════════════════════════════
+   NAVIGATION
+   ═══════════════════════════════════════════ */
+
+#nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 1.25rem 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background 0.5s var(--ease-smooth), color 0.5s var(--ease-smooth);
+  background: transparent;
+  mix-blend-mode: normal;
+}
+
+#nav.scrolled {
+  background: rgba(26, 21, 18, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+#nav .nav-logo {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.4rem;
+  letter-spacing: 0.25em;
+  color: var(--cream);
+  text-transform: uppercase;
+}
+
+#nav .nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+
+#nav .nav-links a {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cream);
+  position: relative;
+  padding-bottom: 4px;
+  transition: opacity 0.3s;
+}
+
+#nav .nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1.5px;
+  background: var(--cream);
+  transition: width 0.4s var(--ease-spring), background 0.4s;
+}
+
+#nav .nav-links a:hover::after {
+  width: 100%;
+}
+
+#nav .nav-actions {
+  display: flex;
+  gap: 1.2rem;
+  align-items: center;
+}
+
+#nav .nav-actions a {
+  color: var(--cream);
+  font-size: 1.3rem;
+  transition: transform 0.3s var(--ease-spring);
+}
+
+#nav .nav-actions a:hover {
+  transform: scale(1.15);
+}
+
+.nav-mobile-toggle {
+  display: none;
+  color: var(--cream);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/* Mobile nav */
+@media (max-width: 768px) {
+  #nav {
+    padding: 1rem 1.5rem;
+  }
+  #nav .nav-links {
+    display: none;
+  }
+  .nav-mobile-toggle {
+    display: block;
+  }
+  #nav .nav-actions {
+    gap: 0.8rem;
+  }
+  .mobile-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--ink);
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5rem;
+    transform: translateY(-100%);
+    transition: transform 0.6s var(--ease-spring);
+  }
+  .mobile-menu.open {
+    transform: translateY(0);
+  }
+  .mobile-menu a {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    color: var(--cream);
+    letter-spacing: 0.1em;
+  }
+  .mobile-menu-close {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.5rem;
+    color: var(--cream);
+    font-size: 1.8rem;
+    cursor: pointer;
+  }
+}
+
+/* ═══════════════════════════════════════════
+   SECTION: HERO
+   ═══════════════════════════════════════════ */
+
+#hero {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: var(--terracotta);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.hero-curtain {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 100% 0 0);
+  animation: curtainReveal 1.4s var(--ease-spring) 0.3s forwards;
+}
+
+@keyframes curtainReveal {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.hero-image-wrapper {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 55%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.hero-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transform: scale(1.08);
+  animation: heroImageSettle 2s var(--ease-spring) 0.6s forwards;
+}
+
+@keyframes heroImageSettle {
+  to {
+    transform: scale(1);
+  }
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--terracotta) 30%, transparent 75%);
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 8rem 5vw 4rem;
+  max-width: 55%;
+}
+
+.hero-kicker {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--cream);
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeSlideUp 0.8s var(--ease-spring) 1s forwards;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.hero-kicker span {
+  display: inline-block;
+  width: 2rem;
+  height: 1.5px;
+  background: var(--cream);
+  opacity: 0.6;
+}
+
+.hero-headline {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(3.5rem, 8vw, 7.5rem);
+  line-height: 0.9;
+  color: var(--cream);
+  letter-spacing: -0.03em;
+  opacity: 0;
+  transform: translateY(40px);
+  animation: fadeSlideUp 1s var(--ease-spring) 1.2s forwards;
+  margin-bottom: 1.5rem;
+}
+
+.hero-headline em {
+  font-style: italic;
+  font-weight: 400;
+  display: block;
+  font-size: 0.85em;
+}
+
+.hero-subline {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--cream);
+  opacity: 0;
+  max-width: 28rem;
+  line-height: 1.7;
+  transform: translateY(20px);
+  animation: fadeSlideUp 0.8s var(--ease-spring) 1.5s forwards;
+  margin-bottom: 2.5rem;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cream);
+  border: 2px solid var(--cream);
+  padding: 1rem 2.2rem;
+  border-radius: 0;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeSlideUp 0.8s var(--ease-spring) 1.7s forwards;
+  transition: background 0.4s, color 0.4s;
+}
+
+.hero-cta:hover {
+  background: var(--cream);
+  color: var(--terracotta);
+}
+
+.hero-cta i {
+  font-size: 1.1rem;
+  transition: transform 0.3s var(--ease-spring);
+}
+
+.hero-cta:hover i {
+  transform: translate(3px, -3px);
+}
+
+@keyframes fadeSlideUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-scroll-hint {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--cream);
+  opacity: 0;
+  animation: fadeSlideUp 0.6s var(--ease-spring) 2.2s forwards;
+}
+
+.hero-scroll-hint span {
+  font-size: 0.6rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: var(--cream);
+  opacity: 0.5;
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { transform: scaleY(1); opacity: 0.5; }
+  50% { transform: scaleY(0.5); opacity: 0.2; }
+}
+
+@media (max-width: 768px) {
+  .hero-image-wrapper {
+    width: 100%;
+    opacity: 0.35;
+  }
+  .hero-content {
+    max-width: 100%;
+    padding: 7rem 1.5rem 4rem;
+  }
+  .hero-overlay {
+    background: linear-gradient(180deg, var(--terracotta) 10%, rgba(193, 80, 46, 0.7) 100%);
+  }
+}
+
+/* ═══════════════════════════════════════════
+   DIAGONAL SECTION DIVIDERS
+   ═══════════════════════════════════════════ */
+
+.section-divider {
+  width: 100%;
+  height: 60px;
+  position: relative;
+  margin-top: -1px;
+  z-index: 5;
+}
+
+.section-divider::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+.divider-terra-to-emerald::before {
+  background: var(--terracotta);
+  clip-path: polygon(0 0, 100% 0, 100% 0, 0 100%);
+}
+
+.divider-emerald-to-cream::before {
+  background: var(--emerald);
+  clip-path: polygon(0 0, 100% 0, 100% 0, 0 100%);
+}
+
+.divider-cream-to-blush::before {
+  background: var(--cream);
+  clip-path: polygon(0 0, 100% 0, 100% 0, 0 100%);
+}
+
+.divider-blush-to-cream::before {
+  background: var(--blush);
+  clip-path: polygon(0 0, 100% 0, 100% 0, 0 100%);
+}
+
+.divider-cream-to-ink::before {
+  background: var(--cream);
+  clip-path: polygon(0 0, 100% 0, 100% 0, 0 100%);
+}
+
+.divider-ink-to-cream::before {
+  background: var(--ink);
+  clip-path: polygon(0 0, 100% 0, 100% 0, 0 100%);
+}
+
+.divider-cream-to-mustard::before {
+  background: var(--cream);
+  clip-path: polygon(0 0, 100% 0, 100% 0, 0 100%);
+}
+
+.divider-mustard-to-ink::before {
+  background: var(--mustard);
+  clip-path: polygon(0 0, 100% 0, 100% 0, 0 100%);
+}
+
+/* ═══════════════════════════════════════════
+   SECTION: BRAND STATEMENT
+   ═══════════════════════════════════════════ */
+
+#brand-statement {
+  background: var(--emerald);
+  padding: 8rem 5vw;
+  position: relative;
+  clip-path: polygon(0 40px, 100% 0, 100% calc(100% - 40px), 0 100%);
+  margin-top: -40px;
+  margin-bottom: -40px;
+}
+
+.brand-statement-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.brand-statement-inner .label {
+  color: var(--mustard);
+  margin-bottom: 2.5rem;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.8s var(--ease-spring);
+}
+
+.brand-statement-inner .manifesto {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  line-height: 1.1;
+  color: var(--cream);
+  letter-spacing: -0.02em;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 1s var(--ease-spring);
+}
+
+.brand-statement-inner .manifesto em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--mustard);
+}
+
+.brand-statement-inner.visible .label,
+.brand-statement-inner.visible .manifesto {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.brand-statement-inner.visible .manifesto {
+  transition-delay: 0.12s;
+}
+
+@media (max-width: 768px) {
+  #brand-statement {
+    padding: 6rem 1.5rem;
+  }
+}
+
+/* ═══════════════════════════════════════════
+   SECTION: RUNWAY STRIP (THE COLLECTION)
+   ═══════════════════════════════════════════ */
+
+#collection {
+  background: var(--cream);
+  padding: 6rem 0 4rem;
+  position: relative;
+  z-index: 2;
+}
+
+.collection-header {
+  padding: 0 5vw;
+  margin-bottom: 3rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.collection-header .label {
+  color: var(--terracotta);
+  margin-bottom: 0.8rem;
+}
+
+.collection-header h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.collection-scroll-hint {
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--terracotta);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+.runway-strip {
+  display: flex;
+  gap: 1.5rem;
+  padding: 0 5vw;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  cursor: grab;
+  padding-bottom: 1rem;
+}
+
+.runway-strip:active {
+  cursor: grabbing;
+}
+
+.runway-strip::-webkit-scrollbar {
+  height: 3px;
+}
+
+.runway-strip::-webkit-scrollbar-track {
+  background: var(--blush);
+}
+
+.runway-strip::-webkit-scrollbar-thumb {
+  background: var(--terracotta);
+}
+
+.runway-card {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+  position: relative;
+  overflow: hidden;
+  border: 3px solid var(--ink);
+  outline: 3px solid var(--terracotta);
+  outline-offset: 4px;
+  background: var(--cream);
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s var(--ease-spring);
+}
+
+.runway-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.runway-card.tall {
+  width: 320px;
+  height: 520px;
+}
+
+.runway-card.short {
+  width: 260px;
+  height: 400px;
+}
+
+.runway-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 5s var(--ease-smooth);
+}
+
+.runway-card:hover img {
+  transform: scale(1.05);
+}
+
+.runway-card-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 2rem 1.2rem 1.2rem;
+  background: linear-gradient(transparent, rgba(26, 21, 18, 0.85));
+  color: var(--cream);
+}
+
+.runway-card-info .card-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 0.3rem;
+}
+
+.runway-card-info .card-price {
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  font-weight: 600;
+}
+
+/* Progress indicator */
+.runway-progress {
+  padding: 1.5rem 5vw 0;
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+}
+
+.runway-progress-dot {
+  width: 24px;
+  height: 3px;
+  background: var(--blush);
+  transition: background 0.4s;
+}
+
+.runway-progress-dot.active {
+  background: var(--terracotta);
+}
+
+@media (max-width: 768px) {
+  .collection-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.8rem;
+  }
+  .runway-card.tall {
+    width: 260px;
+    height: 420px;
+  }
+  .runway-card.short {
+    width: 220px;
+    height: 340px;
+  }
+}
+
+/* ═══════════════════════════════════════════
+   SECTION: SIGNATURE DETAILS
+   ═══════════════════════════════════════════ */
+
+#signature-details {
+  background: var(--mustard);
+  padding: 6rem 5vw;
+  position: relative;
+  clip-path: polygon(0 40px, 100% 0, 100% calc(100% - 40px), 0 100%);
+  margin-top: -40px;
+  margin-bottom: -40px;
+}
+
+.signature-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.signature-header .label {
+  color: var(--ink);
+  margin-bottom: 0.8rem;
+  opacity: 0.7;
+}
+
+.signature-header h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  color: var(--ink);
+}
+
+.signature-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.signature-item {
+  text-align: center;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s var(--ease-spring);
+}
+
+.signature-item.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.signature-item .sig-icon {
+  width: 64px;
+  height: 64px;
+  border: 2px solid var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1rem;
+  font-size: 1.5rem;
+  color: var(--ink);
+}
+
+.signature-item h3 {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+}
+
+.signature-item p {
+  font-size: 0.85rem;
+  color: var(--ink);
+  opacity: 0.8;
+  line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+  .signature-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+/* ═══════════════════════════════════════════
+   SECTION: PRODUCT DETAIL
+   ═══════════════════════════════════════════ */
+
+#product-detail {
+  background: var(--cream);
+  padding: 7rem 5vw;
+  position: relative;
+  z-index: 2;
+}
+
+.product-detail-inner {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 4rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  align-items: center;
+}
+
+.product-image-block {
+  position: relative;
+}
+
+.product-image-bg {
+  position: absolute;
+  top: 2rem;
+  left: -2rem;
+  width: calc(100% + 2rem);
+  height: calc(100% - 2rem);
+  background: var(--emerald);
+  z-index: 0;
+}
+
+.product-image-container {
+  position: relative;
+  z-index: 1;
+  border: 3px solid var(--ink);
+  outline: 3px solid var(--emerald);
+  outline-offset: 5px;
+  overflow: hidden;
+  margin-left: 2rem;
+}
+
+.product-image-container img {
+  width: 100%;
+  height: 600px;
+  object-fit: cover;
+  transition: transform 6s var(--ease-smooth);
+}
+
+.product-image-container:hover img {
+  transform: scale(1.05);
+}
+
+.product-image-bleed {
+  position: absolute;
+  top: -1rem;
+  right: -3vw;
+  width: 120%;
+  z-index: 1;
+  overflow: hidden;
+  border: 3px solid var(--ink);
+  outline: 3px solid var(--emerald);
+  outline-offset: 5px;
+}
+
+.product-image-bleed img {
+  width: 100%;
+  height: 550px;
+  object-fit: cover;
+  object-position: center 20%;
+  transition: transform 6s var(--ease-smooth);
+}
+
+.product-image-bleed:hover img {
+  transform: scale(1.05);
+}
+
+.product-detail-info {
+  padding: 2rem 0;
+}
+
+.product-detail-info .label {
+  color: var(--terracotta);
+  margin-bottom: 1rem;
+}
+
+.product-detail-info h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 0.8rem;
+}
+
+.product-price {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.6rem;
+  color: var(--terracotta);
+  margin-bottom: 2rem;
+}
+
+.product-specs {
+  list-style: none;
+  margin-bottom: 2.5rem;
+  border-top: 1px solid rgba(26, 21, 18, 0.15);
+}
+
+.product-specs li {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid rgba(26, 21, 18, 0.1);
+  font-size: 0.8rem;
+}
+
+.product-specs .spec-label {
+  font-weight: 700;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink);
+  opacity: 0.5;
+  font-family: 'Courier New', monospace;
+}
+
+.product-specs .spec-value {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.product-whatsapp-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--emerald);
+  text-decoration: none;
+  border-bottom: 2.5px solid var(--emerald);
+  padding-bottom: 4px;
+  transition: color 0.3s, border-color 0.3s;
+}
+
+.product-whatsapp-cta:hover {
+  color: var(--terracotta);
+  border-color: var(--terracotta);
+}
+
+.product-whatsapp-cta i {
+  font-size: 1.2rem;
+}
+
+.product-whatsapp-cta .cta-arrow {
+  font-size: 1rem;
+  transition: transform 0.3s var(--ease-spring);
+}
+
+.product-whatsapp-cta:hover .cta-arrow {
+  transform: translate(3px, -3px);
+}
+
+@media (max-width: 768px) {
+  .product-detail-inner {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .product-image-bleed {
+    position: relative;
+    top: 0;
+    right: 0;
+    width: 100%;
+  }
+  .product-image-bleed img {
+    height: 400px;
+  }
+  .product-image-container {
+    margin-left: 0;
+  }
+}
+
+/* ═══════════════════════════════════════════
+   SECTION: LOOKBOOK GRID
+   ═══════════════════════════════════════════ */
+
+#lookbook {
+  background: var(--blush);
+  padding: 6rem 5vw;
+  position: relative;
+  clip-path: polygon(0 40px, 100% 0, 100% calc(100% - 40px), 0 100%);
+  margin-top: -40px;
+  margin-bottom: -40px;
+}
+
+.lookbook-header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+.lookbook-header .label {
+  color: var(--terracotta);
+  margin-bottom: 0.8rem;
+}
+
+.lookbook-header h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  color: var(--ink);
+}
+
+.lookbook-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 1.2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.lookbook-item {
+  position: relative;
+  overflow: hidden;
+  border: 3px solid var(--ink);
+  outline: 3px solid var(--terracotta);
+  outline-offset: 4px;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s var(--ease-spring);
+}
+
+.lookbook-item.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.lookbook-item:nth-child(1) {
+  grid-row: 1 / 3;
+}
+
+.lookbook-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 5s var(--ease-smooth);
+}
+
+.lookbook-item:hover img {
+  transform: scale(1.05);
+}
+
+.lookbook-item-label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 1.5rem 1rem 1rem;
+  background: linear-gradient(transparent, rgba(26, 21, 18, 0.8));
+  color: var(--cream);
+}
+
+.lookbook-item-label h3 {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.lookbook-item-label span {
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 600;
+  opacity: 0.7;
+}
+
+@media (max-width: 768px) {
+  .lookbook-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+  }
+  .lookbook-item:nth-child(1) {
+    grid-row: auto;
+    grid-column: 1 / -1;
+  }
+  .lookbook-item img {
+    height: 280px;
+  }
+}
+
+/* ═══════════════════════════════════════════
+   SECTION: TESTIMONIAL / PRESS QUOTE
+   ═══════════════════════════════════════════ */
+
+#testimonial {
+  background: var(--ink);
+  padding: 8rem 5vw;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.testimonial-inner {
+  max-width: 800px;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 1s var(--ease-spring);
+}
+
+.testimonial-inner.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.testimonial-sparkle {
+  font-size: 2rem;
+  color: var(--mustard);
+  margin-bottom: 2rem;
+}
+
+.testimonial-quote {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-style: italic;
+  font-size: clamp(1.6rem, 3.5vw, 2.8rem);
+  line-height: 1.3;
+  color: var(--cream);
+  letter-spacing: -0.01em;
+  margin-bottom: 2rem;
+}
+
+.testimonial-attr {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--mustard);
+}
+
+/* ═══════════════════════════════════════════
+   SECTION: FOOTER
+   ═══════════════════════════════════════════ */
+
+#footer {
+  background: var(--ink);
+  padding: 5rem 5vw 2rem;
+  text-align: center;
+  border-top: 1px solid rgba(250, 246, 240, 0.08);
+}
+
+.footer-wordmark {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  letter-spacing: 0.3em;
+  color: var(--cream);
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+}
+
+.footer-social {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.footer-social a {
+  width: 48px;
+  height: 48px;
+  border: 1.5px solid rgba(250, 246, 240, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cream);
+  font-size: 1.3rem;
+  transition: all 0.3s var(--ease-spring);
+}
+
+.footer-social a:hover {
+  border-color: var(--mustard);
+  color: var(--mustard);
+  transform: translateY(-3px);
+}
+
+.footer-info {
+  font-size: 0.8rem;
+  color: var(--cream);
+  opacity: 0.5;
+  margin-bottom: 0.5rem;
+  line-height: 1.8;
+}
+
+.footer-copy {
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cream);
+  opacity: 0.3;
+  font-weight: 600;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(250, 246, 240, 0.06);
+}
+
+/* ═══════════════════════════════════════════
+   SCROLL-TO-TOP BUTTON
+   ═══════════════════════════════════════════ */
+
+#scroll-top {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 48px;
+  height: 48px;
+  background: var(--ink);
+  color: var(--cream);
+  border: 2px solid var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  z-index: 500;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s, transform 0.4s var(--ease-spring);
+  transform: translateY(10px);
+}
+
+#scroll-top.visible {
+  opacity: 1;
+  pointer-events: all;
+  transform: translateY(0);
+}
+
+#scroll-top:hover {
+  background: var(--terracotta);
+  border-color: var(--terracotta);
+}
+
+/* ═══════════════════════════════════════════
+   REVEAL ANIMATION STATES
+   ═══════════════════════════════════════════ */
+
+.reveal-section {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.9s var(--ease-spring), transform 0.9s var(--ease-spring);
+}
+
+.reveal-section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ═══════════════════════════════════════════
+   LOADING OVERLAY
+   ═══════════════════════════════════════════ */
+
+#loader {
+  position: fixed;
+  inset: 0;
+  background: var(--ink);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.6s var(--ease-smooth), visibility 0.6s;
+}
+
+#loader.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.loader-wordmark {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  letter-spacing: 0.35em;
+  color: var(--cream);
+  text-transform: uppercase;
+  opacity: 0;
+  animation: loaderPulse 1.2s var(--ease-spring) forwards;
+}
+
+@keyframes loaderPulse {
+  0% { opacity: 0; transform: scale(0.9); letter-spacing: 0.5em; }
+  60% { opacity: 1; }
+  100% { opacity: 1; transform: scale(1); letter-spacing: 0.35em; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     LOADING OVERLAY
+     ═══════════════════════════════════════════ -->
+<div id="loader" aria-hidden="true">
+  <div class="loader-wordmark">LIBARAA</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     NAVIGATION
+     ═══════════════════════════════════════════ -->
+<nav id="nav" role="navigation" aria-label="Main navigation">
+  <a href="#hero" class="nav-logo">LIBARAA</a>
+  <ul class="nav-links">
+    <li><a href="#collection">Collection</a></li>
+    <li><a href="#lookbook">Lookbook</a></li>
+    <li><a href="#product-detail">Shop</a></li>
+    <li><a href="#signature-details">Our Craft</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="https://wa.me/923001234567?text=Hi%20Libaraa%2C%20I%27d%20like%20to%20know%20more%20about%20your%20collection" aria-label="Chat on WhatsApp" target="_blank" rel="noopener"><i class="ph-thin ph-whatsapp-logo"></i></a>
+    <a href="#collection" aria-label="Shopping bag"><i class="ph-thin ph-handbag"></i></a>
+    <button class="nav-mobile-toggle" aria-label="Open menu" id="nav-toggle"><i class="ph-thin ph-list"></i></button>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu" role="dialog" aria-label="Mobile navigation">
+  <button class="mobile-menu-close" id="mobile-menu-close" aria-label="Close menu"><i class="ph-thin ph-x"></i></button>
+  <a href="#collection" class="mobile-link">Collection</a>
+  <a href="#lookbook" class="mobile-link">Lookbook</a>
+  <a href="#product-detail" class="mobile-link">Shop</a>
+  <a href="#signature-details" class="mobile-link">Our Craft</a>
+  <a href="https://wa.me/923001234567?text=Hi%20Libaraa%2C%20I%27d%20like%20to%20know%20more%20about%20your%20collection" target="_blank" rel="noopener" class="mobile-link">WhatsApp</a>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     SECTION 1: HERO
+     ═══════════════════════════════════════════ -->
+<section id="hero" aria-label="Hero introduction">
+  <div class="hero-curtain">
+    <div class="hero-image-wrapper">
+      <img src="images/image (33).jpg" alt="Model wearing a terracotta embroidered Libaraa suit surrounded by vibrant bougainvillea flowers" width="960" height="1440">
+    </div>
+    <div class="hero-overlay"></div>
+  </div>
+
+  <div class="hero-content">
+    <p class="hero-kicker"><span></span>NEW SEASON · 2026</p>
+    <h1 class="hero-headline">
+      The Drape
+      <em>Edit</em>
+    </h1>
+    <p class="hero-subline">Where fabric moves like intention — bold cuts, living color, garments that don't whisper. They arrive.</p>
+    <a href="#collection" class="hero-cta">
+      Explore the Collection
+      <i class="ph-thin ph-arrow-up-right"></i>
+    </a>
+  </div>
+
+  <div class="hero-scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SECTION 2: BRAND STATEMENT
+     ═══════════════════════════════════════════ -->
+<section id="brand-statement" aria-label="Brand manifesto">
+  <div class="brand-statement-inner" data-reveal>
+    <p class="label"><i class="ph-thin ph-sparkle"></i>&ensp;The Libaraa Philosophy</p>
+    <p class="manifesto">We don't dress women for the occasion.<br><em>We dress them for the entrance.</em></p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SECTION 3: THE COLLECTION — RUNWAY STRIP
+     ═══════════════════════════════════════════ -->
+<section id="collection" aria-label="The Collection">
+  <div class="collection-header reveal-section" data-reveal>
+    <div>
+      <p class="label">The Collection</p>
+      <h2>Runway Strip</h2>
+    </div>
+    <p class="collection-scroll-hint">
+      Drag to explore <i class="ph-thin ph-arrow-right"></i>
+    </p>
+  </div>
+
+  <div class="runway-strip" id="runway-strip">
+    <div class="runway-card tall" data-reveal-card>
+      <img src="images/image (33).jpg" alt="Terracotta floral embroidered suit — Look 01 from the Drape Edit collection" loading="lazy" width="640" height="960">
+      <div class="runway-card-info">
+        <p class="card-name">Terracotta Bloom</p>
+        <p class="card-price">Rs 12,900</p>
+      </div>
+    </div>
+    <div class="runway-card short" data-reveal-card>
+      <img src="images/image (30).jpg" alt="Blue floral lawn suit with dupatta — Look 02" loading="lazy" width="640" height="960">
+      <div class="runway-card-info">
+        <p class="card-name">Cerulean Motif</p>
+        <p class="card-price">Rs 8,900</p>
+      </div>
+    </div>
+    <div class="runway-card short" data-reveal-card>
+      <img src="images/image (32).jpg" alt="Navy dahlia print suit with embroidered neckline — Look 03" loading="lazy" width="640" height="960">
+      <div class="runway-card-info">
+        <p class="card-name">Midnight Dahlia</p>
+        <p class="card-price">Rs 10,500</p>
+      </div>
+    </div>
+    <div class="runway-card tall" data-reveal-card>
+      <img src="images/image (29).jpg" alt="Cream and terracotta floral embroidered suit on mannequin — Look 04" loading="lazy" width="640" height="960">
+      <div class="runway-card-info">
+        <p class="card-name">Heritage Vine</p>
+        <p class="card-price">Rs 14,500</p>
+      </div>
+    </div>
+    <div class="runway-card short" data-reveal-card>
+      <img src="images/image (31).jpg" alt="Blue floral lawn suit with dupatta — Look 05" loading="lazy" width="640" height="960">
+      <div class="runway-card-info">
+        <p class="card-name">Azure Weave</p>
+        <p class="card-price">Rs 9,500</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="runway-progress" id="runway-progress">
+    <div class="runway-progress-dot active"></div>
+    <div class="runway-progress-dot"></div>
+    <div class="runway-progress-dot"></div>
+    <div class="runway-progress-dot"></div>
+    <div class="runway-progress-dot"></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SECTION 4: SIGNATURE DETAILS
+     ═══════════════════════════════════════════ -->
+<section id="signature-details" aria-label="Signature craftsmanship details">
+  <div class="signature-header reveal-section" data-reveal>
+    <p class="label">Our Craft</p>
+    <h2>Signature Details</h2>
+  </div>
+
+  <div class="signature-grid">
+    <div class="signature-item" data-reveal-stagger="0">
+      <div class="sig-icon"><i class="ph-thin ph-needle"></i></div>
+      <h3>Hand Embroidery</h3>
+      <p>Every motif traced by artisan hands — no machine fill, no shortcut.</p>
+    </div>
+    <div class="signature-item" data-reveal-stagger="1">
+      <div class="sig-icon"><i class="ph-thin ph-ruler"></i></div>
+      <h3>Precision Cut</h3>
+      <p>Pattern-drafted for South Asian silhouettes, not scaled from generic blocks.</p>
+    </div>
+    <div class="signature-item" data-reveal-stagger="2">
+      <div class="sig-icon"><i class="ph-thin ph-drop"></i></div>
+      <h3>Living Color</h3>
+      <p>Reactive dyes on natural fibers — color that deepens with wear, never fades.</p>
+    </div>
+    <div class="signature-item" data-reveal-stagger="3">
+      <div class="sig-icon"><i class="ph-thin ph-codesandbox-logo"></i></div>
+      <h3>Fabric Weight</h3>
+      <p>Each season's base cloth chosen for drape and movement, not just thread count.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SECTION 5: PRODUCT DETAIL
+     ═══════════════════════════════════════════ -->
+<section id="product-detail" aria-label="Featured product detail">
+  <div class="product-detail-inner">
+    <div class="product-image-block reveal-section" data-reveal>
+      <div class="product-image-bleed">
+        <img src="images/image (29).jpg" alt="Heritage Vine — cream and terracotta floral embroidered three-piece suit, detailed view showing intricate botanical embroidery work" loading="lazy" width="800" height="1000">
+      </div>
+    </div>
+
+    <div class="product-detail-info reveal-section" data-reveal>
+      <p class="label"><i class="ph-thin ph-hanger"></i>&ensp;Featured Piece</p>
+      <h2>Heritage Vine<br>Three-Piece</h2>
+      <p class="product-price">Rs 14,500</p>
+
+      <ul class="product-specs">
+        <li>
+          <span class="spec-label">Fabric</span>
+          <span class="spec-value">Lawn, Cotton Silk Dupatta</span>
+        </li>
+        <li>
+          <span class="spec-label">Piece Count</span>
+          <span class="spec-value">3-Piece Unstitched</span>
+        </li>
+        <li>
+          <span class="spec-label">Shirt Length</span>
+          <span class="spec-value">2.5m Front + Back Printed</span>
+        </li>
+        <li>
+          <span class="spec-label">Dupatta</span>
+          <span class="spec-value">2.5m Cotton Silk, Printed</span>
+        </li>
+        <li>
+          <span class="spec-label">Trouser</span>
+          <span class="spec-value">2.5m Dyed Cambric</span>
+        </li>
+        <li>
+          <span class="spec-label">Embroidery</span>
+          <span class="spec-value">Neckline + Border, Hand-finished</span>
+        </li>
+      </ul>
+
+      <a href="https://wa.me/923001234567?text=Hi%2C%20I%E2%80%99d%20like%20to%20order%20the%20Heritage%20Vine%20Three-Piece%20(Rs%2014%2C500)" class="product-whatsapp-cta" target="_blank" rel="noopener">
+        <i class="ph-thin ph-whatsapp-logo"></i>
+        Order on WhatsApp
+        <i class="ph-thin ph-arrow-up-right cta-arrow"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SECTION 6: LOOKBOOK / STYLE EDIT
+     ═══════════════════════════════════════════ -->
+<section id="lookbook" aria-label="Style Edit lookbook">
+  <div class="lookbook-header reveal-section" data-reveal>
+    <p class="label">Style Edit</p>
+    <h2>The Lookbook</h2>
+  </div>
+
+  <div class="lookbook-grid">
+    <div class="lookbook-item" data-reveal-stagger="0">
+      <img src="images/image (33).jpg" alt="Terracotta Bloom editorial look — model in floral embroidered suit with bougainvillea backdrop" loading="lazy" width="600" height="800">
+      <div class="lookbook-item-label">
+        <span>Look 01</span>
+        <h3>Garden Terracotta</h3>
+      </div>
+    </div>
+    <div class="lookbook-item" data-reveal-stagger="1">
+      <img src="images/image (30).jpg" alt="Cerulean Motif — blue floral lawn suit styled editorial shot" loading="lazy" width="600" height="400">
+      <div class="lookbook-item-label">
+        <span>Look 02</span>
+        <h3>Cerulean Motif</h3>
+      </div>
+    </div>
+    <div class="lookbook-item" data-reveal-stagger="2">
+      <img src="images/image (32).jpg" alt="Midnight Dahlia — navy suit with botanical print, styled with draped dupatta" loading="lazy" width="600" height="400">
+      <div class="lookbook-item-label">
+        <span>Look 03</span>
+        <h3>Midnight Dahlia</h3>
+      </div>
+    </div>
+    <div class="lookbook-item" data-reveal-stagger="3">
+      <img src="images/image (29).jpg" alt="Heritage Vine — cream and terracotta embroidered suit, detail view" loading="lazy" width="600" height="400">
+      <div class="lookbook-item-label">
+        <span>Look 04</span>
+        <h3>Heritage Vine</h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SECTION 7: TESTIMONIAL / PRESS QUOTE
+     ═══════════════════════════════════════════ -->
+<section id="testimonial" aria-label="Press testimonial">
+  <div class="testimonial-inner" data-reveal>
+    <div class="testimonial-sparkle"><i class="ph-thin ph-sparkle"></i></div>
+    <blockquote class="testimonial-quote">
+      "Libaraa doesn't follow seasons — it sets the temperature. Every piece feels like it was cut for someone who already knows who she is."
+    </blockquote>
+    <p class="testimonial-attr">— Fashion Pakistan Weekly</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SECTION 8: FOOTER
+     ═══════════════════════════════════════════ -->
+<footer id="footer" aria-label="Site footer">
+  <div class="footer-wordmark">LIBARAA</div>
+
+  <div class="footer-social">
+    <a href="https://wa.me/923001234567?text=Hi%20Libaraa!" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="ph-thin ph-whatsapp-logo"></i></a>
+    <a href="https://instagram.com/libaraa" target="_blank" rel="noopener" aria-label="Instagram"><i class="ph-thin ph-instagram-logo"></i></a>
+  </div>
+
+  <p class="footer-info">Mon — Sat, 11 AM — 8 PM &nbsp;·&nbsp; Lahore, Pakistan</p>
+  <p class="footer-copy">© 2026 Libaraa. All rights reserved.</p>
+</footer>
+
+<!-- ═══════════════════════════════════════════
+     SCROLL-TO-TOP
+     ═══════════════════════════════════════════ -->
+<button id="scroll-top" aria-label="Scroll to top">
+  <i class="ph-thin ph-arrow-up"></i>
+</button>
+
+<!-- ═══════════════════════════════════════════
+     JAVASCRIPT
+     ═══════════════════════════════════════════ -->
+<script>
+(function() {
+  'use strict';
+
+  /* ── Loader ── */
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.getElementById('loader').classList.add('hidden');
+    }, 900);
+  });
+
+  /* ── Mobile Menu ── */
+  const navToggle = document.getElementById('nav-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const mobileClose = document.getElementById('mobile-menu-close');
+  const mobileLinks = mobileMenu.querySelectorAll('.mobile-link');
+
+  navToggle.addEventListener('click', () => mobileMenu.classList.add('open'));
+  mobileClose.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  mobileLinks.forEach(link => {
+    link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  });
+
+  /* ── Nav scroll state ── */
+  const nav = document.getElementById('nav');
+  let lastScroll = 0;
+
+  window.addEventListener('scroll', () => {
+    const scrollY = window.scrollY;
+    if (scrollY > 80) {
+      nav.classList.add('scrolled');
+    } else {
+      nav.classList.remove('scrolled');
+    }
+    lastScroll = scrollY;
+  }, { passive: true });
+
+  /* ── Scroll-to-top button ── */
+  const scrollTopBtn = document.getElementById('scroll-top');
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > window.innerHeight) {
+      scrollTopBtn.classList.add('visible');
+    } else {
+      scrollTopBtn.classList.remove('visible');
+    }
+  }, { passive: true });
+
+  scrollTopBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* ── IntersectionObserver: General reveals ── */
+  const revealElements = document.querySelectorAll('[data-reveal]');
+
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+
+  revealElements.forEach(el => revealObserver.observe(el));
+
+  /* ── IntersectionObserver: Staggered reveals ── */
+  const staggerElements = document.querySelectorAll('[data-reveal-stagger]');
+
+  const staggerObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const delay = parseInt(entry.target.getAttribute('data-reveal-stagger'), 10) * 100;
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, delay);
+        staggerObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  staggerElements.forEach(el => staggerObserver.observe(el));
+
+  /* ── IntersectionObserver: Runway cards ── */
+  const runwayCards = document.querySelectorAll('[data-reveal-card]');
+
+  const cardObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        cardObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2, rootMargin: '0px 0px -20px 0px' });
+
+  runwayCards.forEach(el => cardObserver.observe(el));
+
+  /* ── Runway Strip: Drag-to-scroll ── */
+  const strip = document.getElementById('runway-strip');
+  let isDown = false;
+  let startX;
+  let scrollLeft;
+
+  strip.addEventListener('mousedown', (e) => {
+    isDown = true;
+    strip.style.cursor = 'grabbing';
+    startX = e.pageX - strip.offsetLeft;
+    scrollLeft = strip.scrollLeft;
+  });
+
+  strip.addEventListener('mouseleave', () => {
+    isDown = false;
+    strip.style.cursor = 'grab';
+  });
+
+  strip.addEventListener('mouseup', () => {
+    isDown = false;
+    strip.style.cursor = 'grab';
+  });
+
+  strip.addEventListener('mousemove', (e) => {
+    if (!isDown) return;
+    e.preventDefault();
+    const x = e.pageX - strip.offsetLeft;
+    const walk = (x - startX) * 1.5;
+    strip.scrollLeft = scrollLeft - walk;
+  });
+
+  /* ── Runway Strip: Progress indicator ── */
+  const progressDots = document.querySelectorAll('.runway-progress-dot');
+
+  strip.addEventListener('scroll', () => {
+    const scrollPercent = strip.scrollLeft / (strip.scrollWidth - strip.clientWidth);
+    const activeIndex = Math.min(
+      Math.floor(scrollPercent * progressDots.length),
+      progressDots.length - 1
+    );
+
+    progressDots.forEach((dot, i) => {
+      dot.classList.toggle('active', i === activeIndex);
+    });
+  }, { passive: true });
+
+  /* ── Smooth anchor scroll ── */
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+})();
+</script>
+</body>
+</html>
